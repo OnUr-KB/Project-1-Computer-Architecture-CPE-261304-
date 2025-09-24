@@ -1,0 +1,46 @@
+ behavioral simulator สำหรับ machine code 
+
+overview
+
+1.โหลด machine code เข้า memory
+2.ตั้ง PC = 0
+3.loop:
+  -อ่านคำสั่งจาก memory[PC]
+  -แยก field (opcode, rd, rs, imm…)
+  -ทำงานตาม opcode เช่น:
+    ADD: คำนวณและเก็บค่าใน register
+    JMP: เปลี่ยน PC ไปตำแหน่งที่กำหนด
+    CALL: เก็บ return address แล้วกระโดด
+    RET: ดึง return address กลับ
+    HALT: หยุดการทำงาน
+3.เพิ่มค่า PC
+4.หยุดเมื่อเจอ HALT หรือ run เกิน step limit
+
+
+process
+
+1.สร้าง memory + registers
+มี memory และ registers เพื่อเก็บข้อมูลและคำสั่ง 
+Memory คือ array ขนาด N word (แต่ละ word = 32 บิต) ใช้เก็บทั้ง machine code (คำสั่ง) และ data
+Registers คือ array เก็บค่าชั่วคราวของ CPU เช่น reg[0] = R0, reg[1] = R1 … reg[15] = R15 (ใช้เป็น Stack Pointer)
+
+2. เริ่มต้นการทำงาน
+เมื่อเรามี machine code จาก ข้อ 1 (Assembler) simulator ต้อง โหลด machine code เข้า memory และ ตั้งค่า Program Counter (PC) ให้เริ่มที่ 0
+
+3. เขียนฟังก์ชัน step()
+ฟังก์ชัน step() คือ “การทำงาน 1 คำสั่ง” ของ CPU
+ สิ่งที่จะทำใน step():
+(a) อ่านคำสั่งจาก memory
+(b) แยก field ออกมา (decode) ใช้ bit shift เพื่อแยก opcode, rd, rs, imm16 เช่น:
+(c) ตีความค่า imm16 เป็น signed หรือ unsigned
+(d) ทำงานตาม opcode
+
+4. วนลูปรัน (run loop)
+หลังจากมีฟังก์ชัน step() แล้ว เราต้องให้ simulator วนรันจนกว่าจะหยุด
+
+
+
+
+
+
+
